@@ -2,6 +2,10 @@
 
 A lightweight, production-ready Retrieval-Augmented Generation (RAG) chatbot built with **Streamlit**, **Google Gemini (`google-genai`)**, **pypdf**, and **FAISS**. Upload one or multiple PDFs, index them in memory, and ask questions with real-time streaming answers and page-level source citations.
 
+## Live Demo
+
+**[Open the deployed app on Streamlit Community Cloud](https://ai-pdf-chatbot-io9j4ykzljijjwb8x3gqpj.streamlit.app/)**
+
 ## Features
 
 - **Multi-PDF Upload & Indexing:** Upload one or more PDF files, extract text per page, split into overlapping 1,000-character chunks (200-character overlap), and index with `faiss-cpu` in `st.session_state`.
@@ -14,9 +18,11 @@ A lightweight, production-ready Retrieval-Augmented Generation (RAG) chatbot bui
 
 ```text
 .
+├── .streamlit/
+│   └── config.toml     # Dark slate Streamlit theme and minimal toolbar config
 ├── app.py              # Main Streamlit UI and session state orchestration
 ├── rag_engine.py       # PDF parsing, chunking, FAISS indexing, retrieval, and Gemini streaming
-├── requirements.txt    # Minimal pinned dependencies
+├── requirements.txt    # Minimal dependencies for local & Streamlit Cloud deployment
 ├── .env.example        # Template for local environment variables
 ├── .gitignore          # Standard Python, venv, and secret ignores
 └── README.md           # Local setup and Streamlit Cloud deployment guide
